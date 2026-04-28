@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>معلومات المستخدم - الأبراج</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 32px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+            max-width: 550px;
+            width: 100%;
+            padding: 30px 28px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(2px);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e2f4e;
+            font-size: 1.9rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .sub {
+            text-align: center;
+            color: #3a6b92;
+            border-bottom: 2px solid #cbd5e0;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #0f2c44;
+            font-size: 0.95rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 24px;
+            font-size: 1rem;
+            transition: 0.2s;
+            background-color: white;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus {
+            border-color: #2b6a9f;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(43, 106, 159, 0.2);
+        }
+
+        .lang-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .lang-btn {
+            flex: 1;
+            background: #edf2f7;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #1e3c72;
+            font-size: 0.9rem;
+        }
+
+        .lang-btn.active {
+            background: #2b6a9f;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .name-input-area {
+            direction: ltr;
+            text-align: left;
+        }
+
+        .name-input-area[dir="rtl"] input {
+            text-align: right;
+            direction: rtl;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            background: linear-gradient(95deg, #1f4e79, #2b6a9f);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.2s;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        button[type="submit"]:hover {
+            transform: scale(0.98);
+            background: linear-gradient(95deg, #143a5a, #1f5785);
+        }
+
+        .result-card {
+            margin-top: 28px;
+            background: #f0f9ff;
+            border-radius: 28px;
+            padding: 18px 22px;
+            border-right: 6px solid #2b6a9f;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+        }
+
+        .result-item {
+            margin: 12px 0;
+            font-size: 1.05rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .result-label {
+            font-weight: 800;
+            color: #1f4e79;
+            min-width: 100px;
+        }
+
+        .result-value {
+            color: #1a2c3e;
+            word-break: break-word;
+        }
+
+        .zodiac-sign {
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: #d4e6f1;
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 40px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.7rem;
+            color: #6c8eae;
+        }
+
+        @media (max-width: 480px) {
+            .card { padding: 20px; }
+            .result-label { min-width: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🌟 نجــــوم وطــــالع 🌟</h1>
+    <div class="sub">أدخل اسمك وتاريخ ميلادك لمعرفة برجك</div>
+
+    <form id="userForm">
+        <!-- حقل الاسم بلغات متعددة -->
+        <div class="form-group">
+            <label>📛 الاسم (بأي لغة تريد)</label>
+            <div class="lang-buttons">
+                <button type="button" class="lang-btn active" data-lang="ar">🇸🇦 عربي / العربية</button>
+                <button type="button" class="lang-btn" data-lang="en">🇬🇧 English / إنجليزي</button>
+                <button type="button" class="lang-btn" data-lang="other">🌐 لغات أخرى (Unicode)</button>
+            </div>
+            <div class="name-input-area" id="nameWrapper" dir="rtl">
+                <input type="text" id="fullName" placeholder="مثال: أحمد محمد  أو John Doe  أو 山田太郎" autocomplete="off">
+            </div>
+            <small style="color: #5a7d9a;">✓ يمكنك الكتابة بالعربية، الإنجليزية، الفرنسية، اليابانية، إلخ.</small>
+        </div>
+
+        <!-- تاريخ الميلاد -->
+        <div class="form-group">
+            <label>🎂 تاريخ الميلاد</label>
+            <input type="date" id="birthDate" required value="2000-05-15">
+        </div>
+
+        <button type="submit">✨ اعرف برجي و احفظ بياناتي ✨</button>
+    </form>
+
+    <div id="resultArea" style="display: none;"></div>
+    <footer>يتم حساب البرج بناءً على تاريخ الميلاد بدقة</footer>
+</div>
+
+<script>
+    // ------------------ دالة حساب البرج بناءً على التاريخ ------------------
+    function getZodiacSign(day, month) {
+        // month: 1 = يناير ... 12 = ديسمبر
+        if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return "♒ الدلو (Aquarius)";
+        if ((month === 2 && day >= 19) || (month === 3 && day <= 20)) return "♓ الحوت (Pisces)";
+        if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return "♈ الحمل (Aries)";
+        if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return "♉ الثور (Taurus)";
+        if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return "♊ الجوزاء (Gemini)";
+        if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return "♋ السرطان (Cancer)";
+        if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return "♌ الأسد (Leo)";
+        if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return "♍ العذراء (Virgo)";
+        if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return "♎ الميزان (Libra)";
+        if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return "♏ العقرب (Scorpio)";
+        if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return "♐ القوس (Sagittarius)";
+        return "♑ الجدي (Capricorn)";
+    }
+
+    // تنسيق التاريخ لعرضه بشكل جميل
+    function formatDate(dateObj) {
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        return dateObj.toLocaleDateString('ar-EG', options);
+    }
+
+    // عناصر DOM
+    const nameInput = document.getElementById('fullName');
+    const birthDateInput = document.getElementById('birthDate');
+    const langBtns = document.querySelectorAll('.lang-btn');
+    const nameWrapper = document.getElementById('nameWrapper');
+    const form = document.getElementById('userForm');
+    const resultArea = document.getElementById('resultArea');
+
+    // إدارة لغة الإدخال (اتجاه الكتابة)
+    let currentLang = 'ar'; // 'ar', 'en', 'other'
+
+    function updateInputDirection() {
+        if (currentLang === 'ar') {
+            nameWrapper.setAttribute('dir', 'rtl');
+            nameInput.style.textAlign = 'right';
+            nameInput.placeholder = 'مثال: أحمد محمد النجار';
+        } else if (currentLang === 'en') {
+            nameWrapper.setAttribute('dir', 'ltr');
+            nameInput.style.textAlign = 'left';
+            nameInput.placeholder = 'Example: John Smith';
+        } else {
+            // أي لغة أخرى - اتجاه تلقائي حسب النص لكن الأفضل ltr لدعم كل الحروف
+            nameWrapper.setAttribute('dir', 'ltr');
+            nameInput.style.textAlign = 'left';
+            nameInput.placeholder = 'اكتب اسمك بأي لغة... (Any language)';
+        }
+    }
+
+    // تفعيل الزر المختار
+    langBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            langBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentLang = btn.getAttribute('data-lang');
+            updateInputDirection();
+            // التركيز على الحقل بعد التغيير
+            nameInput.focus();
+        });
+    });
+
+    // التحقق من صحة التاريخ وحساب البرج
+    function processForm(event) {
+        event.preventDefault();
+
+        const fullNameValue = nameInput.value.trim();
+        const birthDateValue = birthDateInput.value;
+
+        if (!fullNameValue) {
+            alert("❌ من فضلك أدخل اسمك (بأي لغة تفضلها)");
+            nameInput.focus();
+            return;
+        }
+
+        if (!birthDateValue) {
+            alert("📅 يرجى إدخال تاريخ الميلاد");
+            return;
+        }
+
+        // تحويل تاريخ الميلاد
+        const birthDateObj = new Date(birthDateValue);
+        if (isNaN(birthDateObj.getTime())) {
+            alert("تاريخ غير صحيح، تأكد من إدخال تاريخ صحيح");
+            return;
+        }
+
+        const day = birthDateObj.getDate();
+        const month = birthDateObj.getMonth() + 1; // JavaScript months 0-11
+        const year = birthDateObj.getFullYear();
+
+        // حساب البرج
+        const zodiac = getZodiacSign(day, month);
+
+        // تنسيق التاريخ المعروض
+        const formattedDate = formatDate(birthDateObj);
+
+        // عرض النتيجة بشكل جذاب مع الاعتراف بتنوع اللغة
+        const resultHTML = `
+            <div class="result-card">
+                <div class="result-item">
+                    <span class="result-label">👤 الاسم:</span>
+                    <span class="result-value">${escapeHtml(fullNameValue)}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">📅 تاريخ الميلاد:</span>
+                    <span class="result-value">${escapeHtml(formattedDate)} (${birthDateValue})</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">♈ البرج الفلكي:</span>
+                    <span class="result-value zodiac-sign">✨ ${escapeHtml(zodiac)} ✨</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">🌍 اللغة المستخدمة للاسم:</span>
+                    <span class="result-value">${getLanguageLabel(currentLang)}</span>
+                </div>
+                <div style="margin-top:12px; font-size:0.85rem; color:#2c5a7a; text-align:center;">
+                    ⭐ برجك يتأثر بموقع النجوم وقت ميلادك ⭐
+                </div>
+            </div>
+        `;
+
+        resultArea.style.display = 'block';
+        resultArea.innerHTML = resultHTML;
+
+        // تمرير سلس للنتيجة
+        resultArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // مساعدة لتسمية اللغة
+    function getLanguageLabel(langCode) {
+        if (langCode === 'ar') return 'العربية (RTL)';
+        if (langCode === 'en') return 'الإنجليزية / لاتينية';
+        return 'لغات متعددة (يونيكود)';
+    }
+
+    // حماية بسيطة من XSS
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c; // الحفاظ على الرموز التعبيرية واللغات معقدة
+        });
+    }
+
+    // تعيين تاريخ افتراضي معقول (2000-05-15) ومزامنة
+    window.addEventListener('DOMContentLoaded', () => {
+        // إذا كان الحقل فارغاً اترك القيمة الافتراضية الموجودة في HTML
+        if (!birthDateInput.value) {
+            birthDateInput.value = "2000-05-15";
+        }
+        updateInputDirection();
+
+        // إضافة مستمع الفورم
+        form.addEventListener('submit', processForm);
+
+        // إظهار مثال فوري إذا أراد المستخدم تجربة (اختياري)
+        // يمكن عرض نتيجة أولية دون إزعاج المستخدم (اختياري)
+        setTimeout(() => {
+            if (!resultArea.innerHTML) {
+                // لا شيء
+            }
+        }, 100);
+    });
+</script>
+</body>
+</html>
